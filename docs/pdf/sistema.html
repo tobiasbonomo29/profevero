@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Pausas Activas · Profe Veru — Qué incluye el sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --brand: #0b5c55; --turq: #2f8fa0; --durazno: #f4a58a; --manteca: #f2c94c;
+    --crema: #fff6e9; --tinta: #1f3b38; --suave: rgba(31,59,56,.72);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Nunito", system-ui, sans-serif; color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #ddd; }
+  .page {
+    width: 210mm; height: 297mm; overflow: hidden; position: relative;
+    background: var(--crema); padding: 18mm 17mm 20mm; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column; gap: 6mm;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .foot {
+    position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between;
+    font-size: 8.5pt; color: var(--suave); border-top: 1px solid rgba(11,92,85,.15); padding-top: 3mm;
+  }
+  .kicker { font-size: 9pt; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--turq); }
+  h1 { font-size: 26pt; line-height: 1.1; font-weight: 900; color: var(--brand); }
+  h2 { font-size: 20pt; line-height: 1.15; font-weight: 900; color: var(--brand); }
+  h3 { font-size: 12.5pt; font-weight: 800; color: var(--tinta); margin-bottom: 1.5mm; }
+  p, li { font-size: 10.5pt; line-height: 1.5; }
+  .lead { font-size: 12pt; line-height: 1.5; color: var(--suave); }
+  .muted { color: var(--suave); }
+  .card { background: #fff; border-radius: 5mm; padding: 5mm 6mm; box-shadow: 0 2mm 6mm -3mm rgba(11,92,85,.25); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  ul.check { list-style: none; display: flex; flex-direction: column; gap: 1.8mm; }
+  ul.check li { padding-left: 6mm; position: relative; }
+  ul.dash { list-style: none; display: flex; flex-direction: column; gap: 1.4mm; }
+  ul.dash li { padding-left: 6mm; position: relative; color: var(--suave); }
+  ul.dash li::before { content: "–"; position: absolute; left: 0; font-weight: 900; color: var(--suave); }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--brand); }
+  .pill { display: inline-block; border-radius: 99px; padding: .6mm 3mm; font-size: 8.5pt; font-weight: 800; }
+  .p-activa { background: rgba(11,92,85,.12); color: var(--brand); }
+  .p-vencer { background: rgba(242,201,76,.5); color: var(--tinta); }
+  .p-vencida { background: rgba(244,165,138,.45); color: #8a3a22; }
+  .p-nueva { background: var(--manteca); color: var(--tinta); }
+
+  /* Marcos de pantalla */
+  .phone { border-radius: 7mm; border: 2.2mm solid #1f2b2a; overflow: hidden; background: #fff; box-shadow: 0 3mm 8mm -4mm rgba(0,0,0,.35); }
+  .phone img { display: block; width: 100%; }
+  .browser { border-radius: 3mm; overflow: hidden; background: #fff; box-shadow: 0 3mm 10mm -5mm rgba(0,0,0,.35); border: 1px solid rgba(0,0,0,.08); }
+  .browser .bar { height: 6mm; background: #eef1f0; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; }
+  .browser .bar i { width: 2mm; height: 2mm; border-radius: 50%; background: #d4d9d8; display: block; }
+  .browser .bar span { margin-left: 3mm; font-size: 7.5pt; color: #7b8a88; background: #fff; border-radius: 99px; padding: .3mm 4mm; }
+  .browser img { display: block; width: 100%; }
+  .crop { overflow: hidden; }
+  .caption { font-size: 8.5pt; color: var(--suave); text-align: center; margin-top: 2mm; }
+
+  .num { display: inline-flex; width: 7mm; height: 7mm; border-radius: 50%; background: rgba(244,165,138,.45); color: var(--brand);
+         font-weight: 900; align-items: center; justify-content: center; font-size: 10pt; flex-shrink: 0; }
+  .step { display: flex; gap: 3mm; align-items: flex-start; }
+  .callout { border-radius: 5mm; padding: 4.5mm 6mm; }
+  .callout.yellow { background: rgba(242,201,76,.25); border: .6mm solid var(--manteca); }
+  .callout.green { background: rgba(11,92,85,.08); }
+  .callout.peach { background: rgba(244,165,138,.22); }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th { text-align: left; font-weight: 800; padding: 2.2mm 3mm; background: rgba(11,92,85,.08); color: var(--brand); }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid rgba(11,92,85,.1); vertical-align: top; }
+  .swatch { display: flex; flex-direction: column; gap: 1mm; font-size: 8.5pt; }
+  .swatch b { display: block; height: 14mm; border-radius: 3mm; }
+
+  /* Portada */
+  .cover { background: var(--brand); color: #fff; padding: 0; display: grid; grid-template-columns: 1fr 78mm; gap: 0; }
+  .cover .txt { padding: 24mm 10mm 20mm 18mm; display: flex; flex-direction: column; gap: 7mm; }
+  .cover h1 { color: #fff; font-size: 34pt; }
+  .cover .kicker { color: var(--manteca); }
+  .cover .lead { color: rgba(255,255,255,.85); }
+  .cover .art { background: url(../../public/img/profe-hero.jpg) center top / cover no-repeat; }
+  .cover .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .cover .chips span { background: rgba(255,255,255,.12); border-radius: 99px; padding: 1.2mm 3.5mm; font-size: 9.5pt; font-weight: 700; }
+  .cover .bottom { margin-top: auto; font-size: 9.5pt; color: rgba(255,255,255,.75); line-height: 1.6; }
+  .cover .bottom b { color: #fff; }
+  .avatar { width: 22mm; height: 22mm; border-radius: 50%; border: 1.2mm solid #fff; object-fit: cover; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ 1. PORTADA ═══════════════ -->
+<section class="page cover">
+  <div class="txt">
+    <img class="avatar" src="../../public/img/profe-avatar.png" alt="">
+    <p class="kicker">Profe Veru · Pausas activas para empresas</p>
+    <h1>Qué incluye<br>el sistema</h1>
+    <p class="lead">Un portal propio donde los equipos de cada empresa acceden a cápsulas de video de pausas activas, movilidad y bienestar, con acceso por tiempo definido y un panel simple para administrarlo todo.</p>
+    <div class="chips">
+      <span>📱 Celular y compu</span><span>🔒 Acceso por empresa</span><span>⏳ Vencimiento automático</span><span>🎬 Videos protegidos</span>
+    </div>
+    <div class="bottom">
+      <p><b>Demo online:</b> profevero.vercel.app</p>
+      <p><b>Versión:</b> MVP · diciembre 2026</p>
+    </div>
+  </div>
+  <div class="art" role="img" aria-label="Ilustración de la Profe Veru"></div>
+</section>
+
+<!-- ═══════════════ 2. RESUMEN ═══════════════ -->
+<section class="page">
+  <p class="kicker">Resumen</p>
+  <h2>Un portal de pausas activas, con tu marca y bajo tu control</h2>
+  <p class="lead">Las empresas contratan el acceso por un período. Durante ese tiempo, su equipo entra desde el celular o la compu, elige una cápsula y hace la pausa guiada. Cuando el período termina, el acceso se corta solo, hasta que la empresa renueva.</p>
+
+  <div class="card">
+    <h3>Cómo funciona, en 3 pasos</h3>
+    <div class="grid3" style="margin-top:3mm">
+      <div class="step"><span class="num">1</span><p><b>La profe carga sus cápsulas:</b> video, para qué sirve, pasos y categoría.</p></div>
+      <div class="step"><span class="num">2</span><p><b>Crea la empresa</b> con su usuario, la fecha de fin y las cápsulas que le corresponden.</p></div>
+      <div class="step"><span class="num">3</span><p><b>El equipo entra</b> con ese usuario y hace sus pausas hasta la fecha de vencimiento.</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>🧑‍💼 Para los equipos de las empresas</h3>
+      <ul class="check">
+        <li>Login simple con email y contraseña</li>
+        <li>Inicio con saludo y estado del acceso</li>
+        <li>Filtros por categoría</li>
+        <li>Cápsulas marcadas como “Nueva” y “Vista”</li>
+        <li>Reproductor con pasos guiados</li>
+        <li>Botón “Marcar como vista” y sugerencias relacionadas</li>
+        <li>Aviso cuando faltan 15 días o menos</li>
+        <li>Pantalla amable de acceso vencido con renovación por WhatsApp</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>👩‍🏫 Para la profe</h3>
+      <ul class="check">
+        <li>Panel con 3 secciones: Empresas, Cápsulas y Ajustes</li>
+        <li>Estado de cada empresa: Activa, Por vencer o Vencida</li>
+        <li>Extender 3 meses con un solo botón</li>
+        <li>Alta de empresa con contraseña generada y datos listos para copiar</li>
+        <li>Carga de cápsulas con video, pasos y portada</li>
+        <li>Asignar cada cápsula a una o varias empresas</li>
+        <li>Ver cuántas cápsulas vio el equipo de cada empresa</li>
+        <li>Configurar el WhatsApp de renovaciones</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <p><b>Las cinco categorías:</b> Cuello y hombros · Espalda · Piernas y retorno venoso · Manos y muñecas · Mindfulness.</p>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>2</span></div>
+</section>
+
+<!-- ═══════════════ 3. EMPRESA: LOGIN E INICIO (CELULAR) ═══════════════ -->
+<section class="page">
+  <p class="kicker">La experiencia del equipo · 1</p>
+  <h2>Entrar y elegir una pausa</h2>
+  <p class="lead">Pensado primero para el celular: cada empleado entra en segundos y encuentra una pausa a su medida.</p>
+  <div class="grid3" style="align-items:start">
+    <div><div class="phone crop" style="height:132mm"><img src="../img/m-login.jpg" alt=""></div><p class="caption">Login con la caricatura de la profe</p></div>
+    <div><div class="phone crop" style="height:132mm"><img src="../img/m-inicio.jpg" alt=""></div><p class="caption">Inicio con saludo y estado del acceso</p></div>
+    <div><div class="phone crop" style="height:132mm"><img src="../img/m-filtro.jpg" alt=""></div><p class="caption">Filtro por categoría</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Login</h3>
+      <p>Cada empresa (o cada área) tiene un usuario con email y contraseña. La pantalla lleva el avatar de la profe, para que se reconozca la marca desde el primer momento.</p>
+    </div>
+    <div class="card">
+      <h3>Inicio</h3>
+      <p>Saluda con el nombre de la empresa, muestra hasta cuándo dura el acceso (“Acceso hasta el 2 de febrero · quedan 47 días”) y cuántas cápsulas ya hizo el equipo.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>3</span></div>
+</section>
+
+<!-- ═══════════════ 4. EMPRESA: INICIO (COMPU) ═══════════════ -->
+<section class="page">
+  <p class="kicker">La experiencia del equipo · 2</p>
+  <h2>La grilla de cápsulas</h2>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>profevero.vercel.app</span></div><img src="../img/d-inicio.jpg" alt=""></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Cada tarjeta muestra</h3>
+      <ul class="check">
+        <li>Miniatura (foto propia o dibujo de color según la categoría)</li>
+        <li>Título y categoría</li>
+        <li>Duración en minutos</li>
+        <li><span class="pill p-nueva">NUEVA</span> si se asignó hace menos de 14 días</li>
+        <li><span class="pill p-activa">✓ Vista</span> si el equipo ya la hizo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Filtros por categoría</h3>
+      <p>Una fila de botones arriba de la grilla permite ver solo las cápsulas de un tipo. Solo aparecen las categorías que esa empresa tiene asignadas, así no hay botones que lleven a una lista vacía.</p>
+      <p style="margin-top:2mm">Cada empresa ve <b>únicamente las cápsulas que la profe le asignó</b>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>4</span></div>
+</section>
+
+<!-- ═══════════════ 5. REPRODUCTOR ═══════════════ -->
+<section class="page">
+  <p class="kicker">La experiencia del equipo · 3</p>
+  <h2>El reproductor de cápsulas</h2>
+  <div class="browser crop" style="height:92mm"><div class="bar"><i></i><i></i><i></i><span>profevero.vercel.app/capsula/…</span></div><img src="../img/d-capsula.jpg" alt=""></div>
+  <div style="display:grid; grid-template-columns: 58mm 1fr; gap:6mm; align-items:start">
+    <div class="phone crop" style="height:120mm"><img src="../img/m-capsula-pasos.jpg" alt=""></div>
+    <div style="display:flex; flex-direction:column; gap:4mm">
+      <div class="card">
+        <h3>Todo lo necesario para hacer la pausa</h3>
+        <ul class="check">
+          <li><b>Video</b> con controles, pantalla completa y sin botón de descarga</li>
+          <li><b>¿Para qué sirve?</b>: una explicación corta del beneficio</li>
+          <li><b>Paso a paso</b> numerado, para seguirlo aunque no haya sonido</li>
+          <li><b>Marcar como vista</b>: queda registrado para la empresa y para la profe</li>
+          <li><b>También te puede servir</b>: 3 cápsulas relacionadas, primero las de la misma categoría</li>
+          <li>Una frase y el avatar de la profe para acompañar</li>
+        </ul>
+      </div>
+      <div class="callout peach">
+        <p><b>Pie de página en todas las pantallas del equipo:</b> “Las pausas activas son orientativas. Si sentís dolor, detené el ejercicio y consultá a un profesional de la salud.”</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>5</span></div>
+</section>
+
+<!-- ═══════════════ 6. VENCIMIENTOS ═══════════════ -->
+<section class="page">
+  <p class="kicker">La experiencia del equipo · 4</p>
+  <h2>Avisos y acceso vencido</h2>
+  <p class="lead">El sistema acompaña la renovación sin que la profe tenga que perseguir a nadie.</p>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div class="phone crop" style="height:128mm"><img src="../img/m-por-vencer.jpg" alt="" style="margin-top:-42mm"></div>
+      <p class="caption">Faltan 15 días o menos: aviso amarillo</p>
+    </div>
+    <div>
+      <div class="phone crop" style="height:128mm"><img src="../img/m-vencida.jpg" alt=""></div>
+      <p class="caption">Acceso vencido: no se ve ningún contenido</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="callout yellow">
+      <h3>⏳ Por vencer</h3>
+      <p>Cuando faltan 15 días o menos, aparece un aviso amarillo en el inicio y en cada cápsula, con el botón <b>Renovar por WhatsApp</b>.</p>
+    </div>
+    <div class="callout peach">
+      <h3>🔒 Vencida</h3>
+      <p>“Tu acceso finalizó el [fecha]”. El equipo no puede ver ni reproducir nada, <b>ni siquiera con un link guardado</b>. El botón de WhatsApp abre un mensaje ya escrito para renovar.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>6</span></div>
+</section>
+
+<!-- ═══════════════ 7. PANEL: EMPRESAS ═══════════════ -->
+<section class="page">
+  <p class="kicker">Panel de la profe · 1</p>
+  <h2>Empresas: todo a la vista</h2>
+  <p class="lead">Un panel con pocos botones, grandes y claros. Sin tecnicismos.</p>
+  <div style="display:grid; grid-template-columns: 1fr 50mm; gap:6mm; align-items:start">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>profevero.vercel.app/profe</span></div><img src="../img/d-profe-empresas.jpg" alt=""></div>
+    <div class="phone crop" style="height:104mm"><img src="../img/m-profe.jpg" alt=""></div>
+  </div>
+  <div class="card">
+    <h3>Cada empresa muestra</h3>
+    <table>
+      <tr><td style="width:36mm"><b>Estado</b></td><td><span class="pill p-activa">Activa</span> &nbsp;<span class="pill p-vencer">Por vencer</span> (15 días o menos) &nbsp;<span class="pill p-vencida">Vencida</span></td></tr>
+      <tr><td><b>Fecha de fin</b></td><td>“Vence el 26 de diciembre de 2026 · quedan 9 días”</td></tr>
+      <tr><td><b>Uso del equipo</b></td><td>“Su equipo vio 3 de 8 cápsulas”</td></tr>
+      <tr><td><b>Acciones</b></td><td><b>Extender 3 meses</b> (un toque) y <b>Editar</b></td></tr>
+    </table>
+    <p class="muted" style="margin-top:2mm; font-size:9.5pt">Las empresas aparecen ordenadas por fecha de vencimiento: las más urgentes, arriba.</p>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>7</span></div>
+</section>
+
+<!-- ═══════════════ 8. PANEL: NUEVA EMPRESA ═══════════════ -->
+<section class="page">
+  <p class="kicker">Panel de la profe · 2</p>
+  <h2>Dar de alta una empresa en menos de 2 minutos</h2>
+  <div class="grid2" style="align-items:start">
+    <div class="browser crop" style="height:150mm"><div class="bar"><i></i><i></i><i></i><span>…/profe/empresas/nueva</span></div><img src="../img/d-profe-nueva.jpg" alt=""></div>
+    <div style="display:flex; flex-direction:column; gap:4mm">
+      <div class="card">
+        <div class="step"><span class="num">1</span><p><b>Datos:</b> nombre de la empresa o área, email del usuario y contraseña inicial. La contraseña se genera sola (fácil de dictar, por ejemplo <i>pausa-4821-k3x</i>) y se puede pedir otra.</p></div>
+      </div>
+      <div class="card">
+        <div class="step"><span class="num">2</span><p><b>Fechas:</b> inicio y fin, con atajos de <b>3 meses</b>, <b>6 meses</b> y <b>1 año</b>. Abajo se confirma en palabras: “Van a tener acceso hasta el 17 de marzo de 2027”.</p></div>
+      </div>
+      <div class="card">
+        <div class="step"><span class="num">3</span><p><b>Cápsulas:</b> casillas grandes, con un botón <b>Elegir todas</b>.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2" style="align-items:center">
+    <div class="browser"><img src="../img/d-profe-creada.jpg" alt=""></div>
+    <div class="callout green">
+      <h3>🎉 Datos listos para enviar</h3>
+      <p>Al crearla, el sistema muestra el email y la contraseña con un botón <b>Copiar datos de acceso</b>, que arma un mensaje con el link para pegarlo en WhatsApp o en un mail.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>8</span></div>
+</section>
+
+<!-- ═══════════════ 9. PANEL: EXTENDER Y EDITAR ═══════════════ -->
+<section class="page">
+  <p class="kicker">Panel de la profe · 3</p>
+  <h2>Renovar y editar</h2>
+  <div class="browser" style="width:82%; align-self:center"><div class="bar"><i></i><i></i><i></i><span>profevero.vercel.app/profe</span></div><img src="../img/d-profe-extendida.jpg" alt=""></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Extender 3 meses</h3>
+      <p>Un toque y listo: aparece la confirmación “✓ Extendida hasta el 17 de marzo de 2027”.</p>
+      <ul class="check" style="margin-top:2mm">
+        <li>Si la empresa sigue activa, los 3 meses se suman a la fecha de fin actual.</li>
+        <li>Si ya había vencido, se cuentan desde hoy: no pierde días.</li>
+        <li>El equipo recupera el acceso en el momento.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Editar una empresa</h3>
+      <ul class="check">
+        <li>Cambiar el nombre y las fechas de inicio y fin</li>
+        <li>Agregar o quitar cápsulas. Las que ya tenía conservan su fecha de asignación, así que no vuelven a aparecer como “Nueva”.</li>
+        <li><b>¿Se olvidaron la contraseña?</b> La profe genera una nueva y se la manda.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout green">
+    <p><b>¿Una empresa con varias áreas?</b> Cada área se carga como una empresa aparte (por ejemplo, “Clínica del Parque · Administración”), con su propio usuario, sus fechas y sus cápsulas.</p>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>9</span></div>
+</section>
+
+<!-- ═══════════════ 10. PANEL: CÁPSULAS ═══════════════ -->
+<section class="page">
+  <p class="kicker">Panel de la profe · 4</p>
+  <h2>Cápsulas: cargar una vez, asignar a muchas</h2>
+  <div class="browser crop" style="height:62mm"><div class="bar"><i></i><i></i><i></i><span>profevero.vercel.app/profe/capsulas</span></div><img src="../img/d-profe-capsulas.jpg" alt="" style="margin-top:-33mm"></div>
+  <div class="grid2" style="align-items:start">
+    <div class="browser crop" style="height:150mm"><img src="../img/d-profe-capsula-form.jpg" alt=""></div>
+    <div style="display:flex; flex-direction:column; gap:4mm">
+      <div class="card">
+        <h3>1. El video</h3>
+        <p>Dos opciones: <b>subir el archivo MP4</b> directamente desde la compu, o <b>pegar un link</b> a un video. Los archivos subidos quedan guardados de forma privada.</p>
+        <p class="muted" style="margin-top:1.5mm; font-size:9pt">En la demo online solo se puede pegar un link: la subida de archivos se activa al conectar la base de datos.</p>
+      </div>
+      <div class="card">
+        <h3>2. Los datos</h3>
+        <p>Título, categoría, duración, “para qué sirve” y los pasos, <b>uno por renglón</b>. La imagen de portada es opcional: si no hay, se usa un dibujo de color según la categoría.</p>
+      </div>
+      <div class="card">
+        <h3>3. Las empresas</h3>
+        <p>Casillas para elegir qué empresas la ven. En la lista se ve a cuántas empresas está asignada cada cápsula y se avisa si a alguna le falta el video.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>10</span></div>
+</section>
+
+<!-- ═══════════════ 11. AJUSTES Y SEGURIDAD ═══════════════ -->
+<section class="page">
+  <p class="kicker">Panel de la profe · 5 · Seguridad</p>
+  <h2>Ajustes y control de acceso</h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5mm; align-items:center">
+    <div class="browser"><img src="../img/d-profe-ajustes.jpg" alt=""></div>
+    <div class="card">
+      <h3>⚙️ Ajustes</h3>
+      <p>La profe carga su número de WhatsApp una sola vez. Lo usan todos los botones <b>Renovar por WhatsApp</b>, con un mensaje que ya incluye el nombre de la empresa.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔒 El contenido de la profe está protegido</h3>
+    <p>El vencimiento no es solo un cartel en la pantalla: lo controla el servidor. Una empresa vencida no puede ver ni reproducir nada, aunque tenga un link guardado o intente entrar por otro camino. Hay tres barreras, y cualquiera alcanza por sí sola para bloquearla:</p>
+    <div class="grid3" style="margin-top:3mm">
+      <div class="step"><span class="num">1</span><p><b>Cada página</b> verifica la fecha antes de mostrar una cápsula o pedir su video.</p></div>
+      <div class="step"><span class="num">2</span><p><b>La base de datos</b> solo le entrega a cada empresa sus cápsulas asignadas, y solo mientras el acceso está vigente.</p></div>
+      <div class="step"><span class="num">3</span><p><b>Los videos</b> están en un depósito privado. Se reproducen con links que duran 60 minutos y que el sistema no le genera a una empresa vencida.</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Separación entre empresas</h3>
+      <p>Cada empresa ve solo lo que le asignaron. Las cuentas de empresa solo las crea la profe: nadie puede registrarse solo.</p>
+    </div>
+    <div class="card">
+      <h3>Fechas en hora argentina</h3>
+      <p>Los vencimientos se calculan con la hora de Buenos Aires: el acceso dura hasta el último día incluido, sin cortes a medianoche de otro país.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>11</span></div>
+</section>
+
+<!-- ═══════════════ 12. DISEÑO Y TECNOLOGÍA ═══════════════ -->
+<section class="page">
+  <p class="kicker">Diseño y tecnología</p>
+  <h2>Cálido, amable y profesional</h2>
+  <p class="lead">Pensado para empleados de oficina: mucho aire, tarjetas redondeadas, sombras suaves y la caricatura de la profe como sello de identidad.</p>
+  <div class="card">
+    <h3>Paleta de colores</h3>
+    <div style="display:grid; grid-template-columns: repeat(5,1fr); gap:4mm; margin-top:3mm">
+      <div class="swatch"><b style="background:#0B5C55"></b><strong>Verde azulado</strong><span class="muted">#0B5C55 · principal</span></div>
+      <div class="swatch"><b style="background:#2F8FA0"></b><strong>Turquesa</strong><span class="muted">#2F8FA0</span></div>
+      <div class="swatch"><b style="background:#F4A58A"></b><strong>Durazno</strong><span class="muted">#F4A58A</span></div>
+      <div class="swatch"><b style="background:#F2C94C"></b><strong>Amarillo manteca</strong><span class="muted">#F2C94C · acento</span></div>
+      <div class="swatch"><b style="background:#FFF6E9; border:1px solid #eadfcf"></b><strong>Crema</strong><span class="muted">#FFF6E9 · fondo</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Tipografía y tono</h3>
+      <p><b>Nunito</b>, una tipografía redondeada y fácil de leer. Todos los textos están en español rioplatense, con voseo: “Elegí una cápsula”, “Renovar por WhatsApp”.</p>
+    </div>
+    <div class="card">
+      <h3>Celular primero</h3>
+      <p>Las pantallas principales se probaron en un celular de 375 px de ancho (iPhone SE, iPhone 12 mini y similares) y en compu, sin desbordes.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tecnología</h3>
+    <table>
+      <tr><th style="width:44mm">Parte</th><th>Herramienta</th><th>Para qué</th></tr>
+      <tr><td>Sitio web</td><td>Next.js · React · TypeScript · Tailwind</td><td>Las pantallas y la lógica del servidor</td></tr>
+      <tr><td>Hosting</td><td>Vercel</td><td>Publicación automática en cada cambio</td></tr>
+      <tr><td>Base de datos y login</td><td>Supabase (Postgres + Auth)</td><td>Empresas, cápsulas, usuarios y permisos por empresa</td></tr>
+      <tr><td>Videos</td><td>Supabase Storage (privado)</td><td>Links firmados de 60 minutos. Preparado para pasar a Bunny Stream sin tocar el resto del sistema.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>12</span></div>
+</section>
+
+<!-- ═══════════════ 13. ESTADO Y PRÓXIMOS PASOS ═══════════════ -->
+<section class="page">
+  <p class="kicker">Estado actual</p>
+  <h2>Dónde estamos y qué sigue</h2>
+  <div class="callout green">
+    <h3>✅ Hoy: demo online, sin costos de infraestructura</h3>
+    <p>El sistema completo está publicado en <b>profevero.vercel.app</b> con datos de ejemplo: 3 empresas (activa, por vencer y vencida) y 8 cápsulas. Se puede recorrer todo, incluido el panel de la profe. Los cambios que se hagan en la demo se reinician cada tanto, porque todavía no hay una base de datos conectada.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cuentas para probar la demo</h3>
+    <table>
+      <tr><th>Email</th><th>Qué se ve</th></tr>
+      <tr><td>equipo@estudiorios.com</td><td>Empresa con acceso activo</td></tr>
+      <tr><td>rrhh@logisticaandina.com</td><td>Empresa por vencer (aviso amarillo)</td></tr>
+      <tr><td>oficina@cafebruma.com</td><td>Empresa vencida</td></tr>
+      <tr><td>profe@demo.com</td><td>Panel de la profe</td></tr>
+    </table>
+    <p class="muted" style="margin-top:2mm; font-size:9.5pt">Contraseña de todas: <b>demo1234</b>. Abajo de la pantalla, la barra “DEMO” permite cambiar de usuario sin escribir la contraseña.</p>
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <h3>Para salir a producción</h3>
+      <div style="display:flex; flex-direction:column; gap:2.5mm; margin-top:2mm">
+        <div class="step"><span class="num">1</span><p>Conectar la base de datos de Supabase (ya está preparada).</p></div>
+        <div class="step"><span class="num">2</span><p>Crear el usuario de Veru y cargar su WhatsApp.</p></div>
+        <div class="step"><span class="num">3</span><p>Subir los videos reales de las cápsulas.</p></div>
+        <div class="step"><span class="num">4</span><p>Opcional: un dominio propio (por ejemplo, pausas.profeveru.com).</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Fuera de esta versión</h3>
+      <ul class="dash">
+        <li>Cobros automáticos</li>
+        <li>Comentarios y chat</li>
+        <li>Notificaciones por email</li>
+        <li>App nativa para celular (funciona desde el navegador)</li>
+      </ul>
+      <p class="muted" style="margin-top:2mm; font-size:9.5pt">Se pueden sumar en próximas etapas.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pausas Activas · Profe Veru</span><span>13</span></div>
+</section>
+
+</body>
+</html>
