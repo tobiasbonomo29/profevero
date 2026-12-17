@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0b5c55;
+  --color-brand-dark: #084540;
+  --color-turquesa: #2f8fa0;
+  --color-durazno: #f4a58a;
+  --color-manteca: #f2c94c;
+  --color-crema: #fff6e9;
+  --color-tinta: #1f3b38;
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --shadow-suave: 0 8px 24px -12px rgb(11 92 85 / 0.25), 0 2px 6px -2px rgb(11 92 85 / 0.08);
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-tinta);
+}
+
+@utility card {
+  @apply rounded-3xl bg-white shadow-suave;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition
+    focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-turquesa disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-soft {
+  @apply btn bg-brand/10 text-brand hover:bg-brand/15;
+}
+
+@utility btn-whatsapp {
+  @apply btn bg-[#25d366] text-white hover:bg-[#1ebe5b];
+}
+
+@utility input {
+  @apply w-full rounded-2xl border-2 border-brand/15 bg-white px-4 py-3 text-base outline-none
+    focus:border-turquesa;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-tinta;
+}
