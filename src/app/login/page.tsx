@@ -34,6 +34,9 @@ export default async function LoginPage() {
                 <li>oficina@cafebruma.com · vencida</li>
                 <li>profe@demo.com · panel de la profe</li>
               </ul>
+              <p className="mt-2 text-xs text-tinta/60">
+                Es una demo con datos de ejemplo: los cambios que hagas pueden reiniciarse en cualquier momento.
+              </p>
             </div>
           )}
         </div>
