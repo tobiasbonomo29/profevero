@@ -15,7 +15,7 @@ export default async function LoginPage() {
     <div className="flex min-h-dvh flex-col">
       <main className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-8 px-5 py-10 md:grid-cols-2">
         <div className="relative hidden h-[560px] overflow-hidden rounded-[2rem] shadow-suave md:block">
-          <Image src="/img/profe-hero.jpg" alt="Ilustración de la Profe Veru" fill className="object-cover object-top" priority />
+          <Image src="/img/profe-hero.jpg" alt="Ilustración de la Profe Veru" fill sizes="(min-width: 768px) 480px, 0px" className="object-cover" style={{ objectPosition: "50% 0%" }} priority />
         </div>
         <div className="card mx-auto w-full max-w-md p-7 sm:p-9">
           <div className="mb-7 flex flex-col items-center text-center">
