@@ -1,15 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ProfeAvatar } from "@/components/ProfeAvatar";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getUser } from "@/lib/auth";
+import { getUser, homeFor } from "@/lib/auth";
 import { IS_DEMO } from "@/lib/config";
 import { DEMO_PASSWORD } from "@/lib/repo/demo-data";
 import { LoginForm } from "./LoginForm";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const user = await getUser();
-  if (user) redirect(user.role === "admin" ? "/profe" : "/");
+  if (user) redirect(homeFor(user));
+  const { volver } = await searchParams;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -19,19 +21,24 @@ export default async function LoginPage() {
         </div>
         <div className="card mx-auto w-full max-w-md p-7 sm:p-9">
           <div className="mb-7 flex flex-col items-center text-center">
-            <ProfeAvatar size={96} />
+            <Link href="/"><ProfeAvatar size={96} /></Link>
             <p className="mt-4 text-sm font-extrabold uppercase tracking-widest text-turquesa">Profe Veru</p>
             <h1 className="mt-1 text-3xl font-extrabold text-brand">Pausas Activas</h1>
-            <p className="mt-2 text-tinta/75">Entrá con el usuario de tu empresa y hacé una pausa. ¡Tu cuerpo te lo agradece!</p>
+            <p className="mt-2 text-tinta/75">Entrá con tu usuario y hacé una pausa. ¡Tu cuerpo te lo agradece!</p>
           </div>
-          <LoginForm />
+          <LoginForm next={typeof volver === "string" ? volver : ""} />
+          <p className="mt-5 text-center text-tinta/75">
+            ¿Todavía no tenés cuenta? <Link href="/#planes" className="font-bold text-brand hover:underline">Mirá los planes</Link>
+          </p>
           {IS_DEMO && (
             <div className="mt-6 rounded-2xl bg-crema p-4 text-sm">
               <p className="font-bold">Cuentas de demo (contraseña: {DEMO_PASSWORD})</p>
               <ul className="mt-1 space-y-0.5 text-tinta/80">
-                <li>equipo@estudiorios.com · acceso activo</li>
-                <li>rrhh@logisticaandina.com · por vencer</li>
-                <li>oficina@cafebruma.com · vencida</li>
+                <li>equipo@estudiorios.com · empresa activa</li>
+                <li>rrhh@logisticaandina.com · empresa por vencer</li>
+                <li>oficina@cafebruma.com · empresa vencida</li>
+                <li>lucia@demo.com · particular intermedio</li>
+                <li>martin@demo.com · particular sin pagar</li>
                 <li>profe@demo.com · panel de la profe</li>
               </ul>
               <p className="mt-2 text-xs text-tinta/60">

@@ -1,5 +1,16 @@
--- Datos de ejemplo opcionales: 8 cápsulas con un video público de muestra.
--- Correr una vez en el SQL Editor de Supabase. Después reemplazá los videos desde el panel.
+-- Datos iniciales: planes (precios de ejemplo, editables desde el panel) y cápsulas de muestra.
+-- Correr una vez en el SQL Editor de Supabase, después de la migración.
+insert into public.plans (audience, name, level, price_ars, description, features, active, sort_order) values
+('empresa', 'Empresas', null, 60000, 'Todo el catálogo para tu equipo, con cápsulas nuevas cada semana.',
+  array['Un usuario para toda la empresa','10 cápsulas nuevas por semana','Tu logo en el portal','Reporte mensual de pausas'], true, 1),
+('particular', 'Particular · Inicial', 'inicial', 10000, 'Para empezar a moverte de a poco.',
+  array['Cápsulas de nivel inicial','Acceso desde el celular o la compu'], false, 2),
+('particular', 'Particular · Intermedio', 'intermedio', 14000, 'Para quienes ya se mueven y quieren sumar intensidad.',
+  array['Cápsulas de nivel inicial e intermedio','Novedades cada semana','Acceso desde el celular o la compu'], true, 3),
+('particular', 'Particular · Avanzado', 'avanzado', 18000, 'El pack completo, con las rutinas más desafiantes.',
+  array['Todas las cápsulas, de todos los niveles','Novedades cada semana','Acceso desde el celular o la compu'], true, 4);
+
+-- Cápsulas de muestra con un video público. Reemplazalas desde el panel o el Estudio IA.
 insert into public.capsules (title, category, duration_minutes, description, steps, video_path) values
 ('Cuello liviano en 3 minutos', 'cuello-hombros', 3, 'Para soltar la tensión que se acumula en el cuello después de horas mirando la pantalla.',
   array['Sentate derecho, con los pies apoyados en el piso.','Llevá la oreja derecha hacia el hombro, sin subir el hombro. Respirá 3 veces.','Repetí del lado izquierdo.','Bajá el mentón hacia el pecho y quedate 3 respiraciones.','Hacé 5 círculos lentos con los hombros hacia atrás.'],
@@ -22,6 +33,6 @@ insert into public.capsules (title, category, duration_minutes, description, ste
 ('Manos que teclean', 'manos', 3, 'Estiramientos de manos y muñecas para quienes usan mucho el teclado y el mouse.',
   array['Estirá un brazo con la palma hacia arriba y llevá los dedos hacia abajo. 20 segundos.','Ahora con la palma hacia abajo. 20 segundos.','Abrí y cerrá las manos con fuerza 10 veces.','Hacé círculos con las muñecas para ambos lados.','Cambiá de brazo.'],
   'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'),
-('Respiración 4-6 para bajar un cambio', 'mindfulness', 4, 'Una pausa para calmar la cabeza entre reuniones o antes de una tarea difícil.',
+('Respiración 4-6 para bajar un cambio', 'cuello-hombros', 4, 'Una pausa para calmar la cabeza entre reuniones o antes de una tarea difícil.',
   array['Sentate cómodo y apoyá las manos sobre las piernas.','Cerrá los ojos o bajá la mirada.','Inhalá por la nariz contando 4.','Exhalá por la boca contando 6.','Repetí durante 3 minutos.'],
   'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4');

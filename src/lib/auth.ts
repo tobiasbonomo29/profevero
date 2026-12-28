@@ -7,6 +7,8 @@ import type { SessionUser } from "./types";
 /** Usuario actual (una sola lectura por request). */
 export const getUser = cache(() => repo.getSessionUser());
 
+export const homeFor = (user: SessionUser) => (user.role === "admin" ? "/profe" : "/pausas");
+
 export async function requireCompanyUser(): Promise<SessionUser & { companyId: string }> {
   const user = await getUser();
   if (!user) redirect("/login");
@@ -19,6 +21,6 @@ export async function requireCompanyUser(): Promise<SessionUser & { companyId: s
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await getUser();
   if (!user) redirect("/login");
-  if (user.role !== "admin") redirect("/");
+  if (user.role !== "admin") redirect("/pausas");
   return user;
 }

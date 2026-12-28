@@ -46,3 +46,25 @@ body {
 @utility label {
   @apply mb-1.5 block text-sm font-bold text-tinta;
 }
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2%) rotate(-1deg);
+  }
+}
+
+@utility btn-outline {
+  @apply btn border-2 border-brand/20 bg-white text-brand hover:border-brand/40;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold;
+}
+
+html {
+  scroll-behavior: smooth;
+}

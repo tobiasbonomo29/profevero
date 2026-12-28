@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { CapsuleForm } from "@/components/admin/CapsuleForm";
 import { requireAdmin } from "@/lib/auth";
 import { IS_DEMO } from "@/lib/config";
+import { todayAR } from "@/lib/dates";
 import { repo } from "@/lib/repo";
 import { saveCapsuleAction } from "../../actions";
 
 export default async function EditarCapsulaPage({ params }: PageProps<"/profe/capsulas/[id]">) {
   await requireAdmin();
   const { id } = await params;
-  const [capsule, companies] = await Promise.all([repo.getCapsule(id), repo.listCompanies()]);
+  const [capsule, projects] = await Promise.all([repo.getCapsule(id), repo.listAiProjects()]);
   if (!capsule) notFound();
   return (
     <div className="flex flex-col gap-6">
@@ -17,9 +18,10 @@ export default async function EditarCapsulaPage({ params }: PageProps<"/profe/ca
       <h1 className="text-3xl font-extrabold text-brand">Editar cápsula</h1>
       <CapsuleForm
         action={saveCapsuleAction.bind(null, id)}
-        companies={companies.map((c) => ({ id: c.id, label: c.name }))}
         initial={capsule}
         canUpload={!IS_DEMO}
+        today={todayAR()}
+        projects={projects.map((p) => ({ id: p.id, title: p.title, ready: p.status === "listo" }))}
       />
     </div>
   );

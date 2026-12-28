@@ -1,8 +1,11 @@
 import { accessInfo, daysLeftLabel, formatDate } from "@/lib/dates";
 import type { Company } from "@/lib/types";
 
-export function AccessChip({ company }: { company: Company }) {
+type Dates = Pick<Company, "accessStart" | "accessEnd">;
+
+export function AccessChip({ company }: { company: Dates }) {
   const { status, daysLeft } = accessInfo(company);
+  if (!company.accessEnd) return null;
   const warn = status === "por_vencer";
   return (
     <span
@@ -21,9 +24,10 @@ const STATUS_STYLES = {
   por_vencer: { label: "Por vencer", cls: "bg-manteca/45 text-tinta" },
   vencida: { label: "Vencida", cls: "bg-durazno/40 text-[#8a3a22]" },
   pendiente: { label: "Todavía no empieza", cls: "bg-turquesa/15 text-turquesa" },
+  sin_activar: { label: "Sin pagar", cls: "bg-tinta/10 text-tinta/70" },
 } as const;
 
-export function StatusBadge({ company }: { company: Company }) {
+export function StatusBadge({ company }: { company: Dates }) {
   const s = STATUS_STYLES[accessInfo(company).status];
-  return <span className={`rounded-full px-3 py-1 text-sm font-extrabold ${s.cls}`}>{s.label}</span>;
+  return <span className={`whitespace-nowrap rounded-full px-3 py-1 text-sm font-extrabold ${s.cls}`}>{s.label}</span>;
 }
